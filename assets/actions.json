@@ -1,0 +1,666 @@
+{
+  "_meta": {
+    "schema": "actions-v1",
+    "provenance": "reference-derived",
+    "source": "vmod_extracted/images/ActionCard*.png; all editable fields default to empty pending transcription via dev tab",
+    "notes": [
+      "34 action cards (Empire + Rebel, starting + recruit).",
+      "timing: Assignment | StartOfCombat | Immediate | Special. User reads from the bold phrase above the ability on the card.",
+      "leaderRequirement: list of leader ids (e.g. [\"darth-vader\"]) shown on the card. Used by the rule that requires one of the named leaders to be in the system/combat (rr p.2).",
+      "effectKey: bound to a registered handler in code. Left blank until handlers exist.",
+      "rulesText: copy verbatim from the card.",
+      "Populated by scripts/populate-cards.py from user-provided reference materials (33 entries matched).",
+      "Populated by scripts/populate-cards.py from user-provided reference materials (34 entries matched).",
+      "Phase 5d (data-only): appended 14 Rise of the Empire action cards tagged set: \"rote\". effectKey is empty pending handler bindings.",
+      "Phase 5d-handlers Wave D: wired 4 RoE action cards (Trust in the Force, False Orders, Lord Vader's Orders, Baze's Loyalty). Lord Vader's Orders timing changed from Immediate to Assignment so it dispatches through the existing Assignment-card path.",
+      "Phase 5d-handlers Wave E: wired 2 RoE Special-timing action cards (Track Them, Something to Fight For). Both use inline event triggers + offer modals.",
+      "Phase 5d-handlers Wave F: wired 2 RoE Empire Special cards (Post Bounty, Ambitions of Power). Post Bounty introduces a new 'bounty' attachment ring; Ambitions of Power adds the FactionState.leaderPoolCapBonus field.",
+      "Phase 5d-handlers Wave G: wired 1 RoE action card (He Means Well). Adds the 'k2so' AttachmentKind; the ring grants +1 minor SpecOps and +1 minor Intel to the bearer. Phase 6 RoE rule \"minor skill icons count toward mission skill requirements\" lands alongside.",
+      "Phase 5d-handlers Wave H: wired 1 RoE action card (Under the Radar) + the new play-immediate-action-card affordance (requestImmediateActionCardPlay / PlayImmediateActionCard / etc.). Under the Radar's MVP peeks the top 4 probes for the Rebel; the multi-turn \"keep one facedown and return later\" mechanic is a follow-up.",
+      "Phase 5d-handlers Wave I: wired 2 RoE Empire Immediate cards (Secret Facility, Sweep the Area). Adds ArmedActionCard state + ArmCardProbePick choice. Cards auto-reveal at the start of an Empire Command turn (Secret Facility) or at end of Command phase (Sweep the Area).",
+      "Phase 5d-handlers Wave J: wired 2 RoE starting action cards (Early Promotion, Rebel Extremist). All 14 RoE action cards are now wired (with sub-choice TODOs noted on these two and on Under the Radar's facedown-and-return).",
+      "Phase 5d (data-only): appended 0 Rise of the Empire action cards tagged set: \"rote\". effectKey is empty pending handler bindings.",
+  "#713: Lord Vader's Orders restored to its printed timing, Immediate. The Wave-D reclassification to Assignment was an implementation shortcut taken before the Immediate path existed; with Wave H/I's recruit-time + flush dispatch in place it resolves on gain per RR \"Immediate\"."
+    ]
+  },
+  "actions": [
+    {
+      "id": "according-to-my-design",
+      "name": "According To My Design",
+      "side": "Empire",
+      "isStarting": true,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "emperor-palpatine"
+      ],
+      "effectKey": "",
+      "rulesText": "Rebel player rolls 1 fewer red die and 2 fewer black dice for the first round of air and ground combat.",
+      "image": "ActionCardEmpireStartingAccordingToMyDesign.png"
+    },
+    {
+      "id": "blindside",
+      "name": "Blindside",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "boba-fett",
+        "janus-greejatus"
+      ],
+      "effectKey": "",
+      "rulesText": "Opponent cannot send leaders from his leader pool to oppose this leader's mission.",
+      "image": "ActionCardEmpireBlindside.png"
+    },
+    {
+      "id": "boba-fett-where",
+      "name": "Boba Fett Where",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "boba-fett"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in an Imperial system — Rebels cannot attempt missions or use action cards here.",
+      "image": "ActionCardEmpireBobaFettWhere.png"
+    },
+    {
+      "id": "brilliant-administrator",
+      "name": "Brilliant Administrator",
+      "side": "Empire",
+      "isStarting": true,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "grand-moff-tarkin"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in an Imperial system and immediately build with it.",
+      "image": "ActionCardEmpireStartingBrilliantAdministrator.png"
+    },
+    {
+      "id": "catch-them-by-surprise",
+      "name": "Catch Them By Surprise",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "admiral-ozzel"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in any system. Then move Imperial units from adjacent systems to this system. If there are Rebel units in this system, resolve a combat.",
+      "image": "ActionCardEmpireCatchThemBySurprise.png"
+    },
+    {
+      "id": "fully-operational",
+      "name": "Fully Operational",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "moff-jerjerrod"
+      ],
+      "effectKey": "",
+      "rulesText": "If either a Death Star or Death Star Under Construction is in this system, destroy 1 Rebel ship of your choice in the system.",
+      "image": "ActionCardEmpireFullyOperational.png"
+    },
+    {
+      "id": "good-intel",
+      "name": "Good Intel",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "colonel-yularen",
+        "soontir-fel"
+      ],
+      "effectKey": "",
+      "rulesText": "Rebel player must keep tactic cards faceup. If using advanced tactic cards, you do not choose a tactic card until after the Rebel player's card has been revealed each round.",
+      "image": "ActionCardEmpireGoodIntel.png"
+    },
+    {
+      "id": "it-is-your-destiny",
+      "name": "It Is Your Destiny",
+      "side": "Empire",
+      "isStarting": true,
+      "timing": "Special",
+      "leaderRequirement": [
+        "darth-vader"
+      ],
+      "effectKey": "",
+      "rulesText": "Use during a mission after a leader is rescued. Capture 1 leader who attempted the mission.",
+      "image": "ActionCardEmpireStartingItIsYourDestiny.png"
+    },
+    {
+      "id": "keep-them-from-escaping",
+      "name": "Keep Them From Escaping",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "admiral-piett"
+      ],
+      "effectKey": "",
+      "rulesText": "Rebel units cannot retreat.",
+      "image": "ActionCardEmpireKeepThemFromEscaping.png"
+    },
+    {
+      "id": "local-rumors",
+      "name": "Local Rumors",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "colonel-yularen"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in any system with an Imperial unit. Rebel player must state whether the Rebel base is in that region.",
+      "image": "ActionCardEmpireLocalRumors.png"
+    },
+    {
+      "id": "more-dangerous-than-you-realize",
+      "name": "More Dangerous Than You Realize",
+      "side": "Empire",
+      "isStarting": true,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "general-tagge"
+      ],
+      "effectKey": "",
+      "rulesText": "Draw either 3 space tactic or 3 ground tactic cards.",
+      "image": "ActionCardEmpireStartingMoreDangerousThanYouRealize.png"
+    },
+    {
+      "id": "proceeding-as-planned",
+      "name": "Proceeding As Planned",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "admiral-ozzel",
+        "moff-jerjerrod"
+      ],
+      "effectKey": "",
+      "rulesText": "Search the project deck for 1 project and assign this leader to it.",
+      "image": "ActionCardEmpireProceedingAsPlanned.png"
+    },
+    {
+      "id": "public-support",
+      "name": "Public Support",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "janus-greejatus"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in an Imperial system without Rebel ground units — gain 3 Stormtroopers. Janus does not stop units from moving out of the system this turn.",
+      "image": "ActionCardEmpirePublicSupport.png"
+    },
+    {
+      "id": "ready-for-action",
+      "name": "Ready For Action",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "admiral-piett",
+        "general-veers"
+      ],
+      "effectKey": "",
+      "rulesText": "Take this leader from your leader pool and place him in this system. This leader cannot retreat, and he returns to your leader pool at the end of the combat.",
+      "image": "ActionCardEmpireReadyForAction.png"
+    },
+    {
+      "id": "scouting-mission",
+      "name": "Scouting Mission",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "soontir-fel"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in any system. Then move up to 4 TIE Fighters from any system(s) to this system, ignoring transport restrictions and adjacency. If there are Rebel ships in this system, resolve a combat.",
+      "image": "ActionCardEmpireScoutingMission.png"
+    },
+    {
+      "id": "target-the-generator",
+      "name": "Target The Generator",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "general-veers"
+      ],
+      "effectKey": "",
+      "rulesText": "Destroy 1 structure in the system.",
+      "image": "ActionCardEmpireTargetTheGenerator.png"
+    },
+    {
+      "id": "ambush",
+      "name": "Ambush",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "general-madine"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in a system to destroy up to 3 health of Imperial ground units.",
+      "image": "ActionCardRebelAmbush.png"
+    },
+    {
+      "id": "an-old-friend",
+      "name": "An Old Friend",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "han-solo"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in Bespin or Kashyyyk to recruit Lando or Chewbacca.",
+      "image": "ActionCardRebelAnOldFriend.png"
+    },
+    {
+      "id": "human-cyborg-relations",
+      "name": "Human Cyborg Relations",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Immediate",
+      "leaderRequirement": [],
+      "effectKey": "",
+      "rulesText": "C-3PO ring — discard to automatically succeed at a diplomacy mission after failure.",
+      "image": "ActionCardRebelStartingHumanCyborgRelations.png"
+    },
+    {
+      "id": "independent-operation",
+      "name": "Independent Operation",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "lando-calrissian"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in a subjugated system in the assignment phase. All Imperial ground units there must be moved to one Imperial system of their choice.",
+      "image": "ActionCardRebelIndependentOperation.png"
+    },
+    {
+      "id": "its-a-trap",
+      "name": "Its A Trap",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "admiral-ackbar"
+      ],
+      "effectKey": "",
+      "rulesText": "During the first round of combat, your opponent cannot play space tactic cards.",
+      "image": "ActionCardRebelItsATrap.png"
+    },
+    {
+      "id": "noble-sacrifice",
+      "name": "Noble Sacrifice",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "obi-wan-kenobi"
+      ],
+      "effectKey": "",
+      "rulesText": "Use when this leader becomes captured. He is eliminated, and you gain 1 reputation.",
+      "image": "ActionCardRebelNobleSacrifice.png"
+    },
+    {
+      "id": "one-in-a-million",
+      "name": "One In A Million",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "luke-skywalker",
+        "wedge-antilles"
+      ],
+      "effectKey": "",
+      "rulesText": "Use during a combat or mission — instead of rolling up to two dice, place them on the table showing results of your choice. Can be used to roll an automatic success with the \"Death Star Plans\" objective.",
+      "image": "ActionCardRebelOneInAMillion.png"
+    },
+    {
+      "id": "our-most-desperate-hour",
+      "name": "Our Most Desperate Hour",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "princess-leia"
+      ],
+      "effectKey": "",
+      "rulesText": "Search the assignment deck for a card and put Leia on it.",
+      "image": "ActionCardRebelStartingOurMostDesperateHour.png"
+    },
+    {
+      "id": "point-blank-assault",
+      "name": "Point Blank Assault",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "admiral-ackbar",
+        "general-madine"
+      ],
+      "effectKey": "",
+      "rulesText": "All units in the system have -1 health, to a minimum of 1.",
+      "image": "ActionCardRebelPointBlankAssault.png"
+    },
+    {
+      "id": "rebel-planning",
+      "name": "Rebel Planning",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "jan-dodonna"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in the \"Rebel Base\" space to draw 1 objective card.",
+      "image": "ActionCardRebelStartingRebelPlanning.png"
+    },
+    {
+      "id": "resourceful-astromech",
+      "name": "Resourceful Astromech",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Immediate",
+      "leaderRequirement": [],
+      "effectKey": "",
+      "rulesText": "R2-D2 ring — discard to turn 1 opponent's die to the blank side.",
+      "image": "ActionCardRebelStartingResourcefulAstromech.png"
+    },
+    {
+      "id": "son-of-skywalker",
+      "name": "Son Of Skywalker",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "luke-skywalker"
+      ],
+      "effectKey": "",
+      "rulesText": "After a successful mission, search the mission deck for \"Seek Yoda\" or \"Daring Rescue\" card.",
+      "image": "ActionCardRebelSonOfSkywalker.png"
+    },
+    {
+      "id": "start-the-evacuation",
+      "name": "Start The Evacuation",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "general-rieekan"
+      ],
+      "effectKey": "",
+      "rulesText": "Move units from the Rebel Base to any system without Imperial units during the assignment phase.",
+      "image": "ActionCardRebelStartingStartTheEvacuation.png"
+    },
+    {
+      "id": "target-the-star-destroyers",
+      "name": "Target The Star Destroyers",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "wedge-antilles"
+      ],
+      "effectKey": "",
+      "rulesText": "During the space battle of each combat round, treat up to 2 of your black hits as red hits.",
+      "image": "ActionCardRebelTargetTheStarDestroyers.png"
+    },
+    {
+      "id": "temporary-alliance",
+      "name": "Temporary Alliance",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "mon-mothma"
+      ],
+      "effectKey": "",
+      "rulesText": "Place this leader in a neutral system to add that system's units to the build queue.",
+      "image": "ActionCardRebelStartingTemporaryAlliance.png"
+    },
+    {
+      "id": "the-milleninium-falcon",
+      "name": "The Milleninium Falcon",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Immediate",
+      "leaderRequirement": [
+        "han-solo",
+        "chewbacca"
+      ],
+      "effectKey": "",
+      "rulesText": "Add the \"Millennium Falcon\" ring — automatically rescue 1 captured leader in a system after a successful mission there.",
+      "image": "ActionCardRebelTheMilleniniumFalcon.png"
+    },
+    {
+      "id": "undercover",
+      "name": "Undercover",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "lando-calrissian",
+        "obi-wan-kenobi"
+      ],
+      "effectKey": "",
+      "rulesText": "When the opponent attempts a mission, move this leader from any system to that system to help oppose it.",
+      "image": "ActionCardRebelUndercover.png"
+    },
+    {
+      "id": "wookie-guardian",
+      "name": "Wookie Guardian",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "chewbacca"
+      ],
+      "effectKey": "",
+      "rulesText": "Use when your opponent attempts a Spec Ops mission — it automatically fails.",
+      "image": "ActionCardRebelWookieGuardian.png"
+    },
+    {
+      "id": "early-promotion",
+      "name": "Early Promotion",
+      "side": "Empire",
+      "isStarting": true,
+      "timing": "Immediate",
+      "leaderRequirement": [],
+      "effectKey": "early-promotion",
+      "rulesText": "Draw 1 starting card, or recruit Motti (Space 2, Ground 1). Place Motti and Tarkin in any Imperial system.",
+      "image": "Early Promotion.png",
+      "set": "rote"
+    },
+    {
+      "id": "track-them",
+      "name": "Track Them",
+      "side": "Empire",
+      "isStarting": true,
+      "timing": "Special",
+      "leaderRequirement": [],
+      "effectKey": "track-them",
+      "rulesText": "After a Rebel unit retreats from combat, choose an Imperial leader in the combat's system and return them to the leader pool.",
+      "image": "Track Them.png",
+      "set": "rote"
+    },
+    {
+      "id": "ambitions-of-power",
+      "name": "Ambitions of Power",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "motti",
+        "jabba"
+      ],
+      "effectKey": "ambitions-of-power",
+      "rulesText": "Play if you have more than 8 leaders in your leader pool. Your leader pool limit is increased by 1 for the rest of the game.",
+      "image": "Ambitions of Power.png",
+      "set": "rote"
+    },
+    {
+      "id": "secret-facility",
+      "name": "Secret Facility",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Immediate",
+      "leaderRequirement": [
+        "krennic",
+        "krennics-finest"
+      ],
+      "effectKey": "secret-facility",
+      "rulesText": "Place 1 of your probe cards facedown under this card. At the start of your turn in the Command phase, you may reveal that probe card to gain 1 triangle ground unit and 1 Shield Bunker in the card's system. Then resolve a combat in that system and discard this action card.",
+      "image": "Secret Facility.png",
+      "set": "rote"
+    },
+    {
+      "id": "lord-vader-s-orders",
+      "name": "Lord Vader's Orders",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Immediate",
+      "leaderRequirement": [
+        "krennic"
+      ],
+      "effectKey": "lord-vader-s-orders",
+      "rulesText": "Look at the top 3 objective cards and replace them on top of the deck in any order.",
+      "image": "Lord Vader's Order.png",
+      "set": "rote"
+    },
+    {
+      "id": "post-bounty",
+      "name": "Post Bounty",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "jabba"
+      ],
+      "effectKey": "post-bounty",
+      "rulesText": "Use after a leader fails a mission in this leader's system. Attach a bounty ring to 1 un-ringed leader. When that leader is captured, Rebels lose 1 reputation.",
+      "image": "Post Bounty.png",
+      "set": "rote"
+    },
+    {
+      "id": "sweep-the-area",
+      "name": "Sweep the Area",
+      "side": "Empire",
+      "isStarting": false,
+      "timing": "Immediate",
+      "leaderRequirement": [
+        "krennics-finest"
+      ],
+      "effectKey": "sweep-the-area",
+      "rulesText": "Place 1 of your probe cards facedown under this card. At the end of the Command phase, you may reveal that probe card to capture 1 leader in that system (doesn't require Krennic's Finest). Then move that leader to the closest system containing an Imperial unit and discard this action card.",
+      "image": "Sweep the Area.png",
+      "set": "rote"
+    },
+    {
+      "id": "false-orders",
+      "name": "False Orders",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Assignment",
+      "leaderRequirement": [],
+      "effectKey": "false-orders",
+      "rulesText": "Play at the end of the Assignment phase. Choose 1 lone Imperial leader assigned to a mission. Return that leader to the leader pool and the mission to the Imperial hand.",
+      "image": "False Orders.png",
+      "set": "rote"
+    },
+    {
+      "id": "rebel-extremist",
+      "name": "Rebel Extremist",
+      "side": "Rebel",
+      "isStarting": true,
+      "timing": "Immediate",
+      "leaderRequirement": [],
+      "effectKey": "rebel-extremist",
+      "rulesText": "Either draw another starting action card, OR lose 1 reputation and recruit Saw Gerrera (Space 1, Ground 3).",
+      "image": "Rebel Extremist.png",
+      "set": "rote"
+    },
+    {
+      "id": "trust-in-the-force",
+      "name": "Trust in the Force",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Assignment",
+      "leaderRequirement": [
+        "jyn-erso",
+        "chirrut-imwe"
+      ],
+      "effectKey": "trust-in-the-force",
+      "rulesText": "Place this leader in a subjugated system. Gain 1 loyalty and destroy 1 triangle ground unit in the system.",
+      "image": "Trust in the Force.png",
+      "set": "rote"
+    },
+    {
+      "id": "under-the-radar",
+      "name": "Under the Radar",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Immediate",
+      "leaderRequirement": [
+        "cassian-andor",
+        "saw-gerrera"
+      ],
+      "effectKey": "under-the-radar",
+      "rulesText": "Look at the top 4 probe cards. Keep 1 facedown and replace the others at the top or bottom of the deck in any order. At the start of your turn in the Command phase, you may return that probe card to the top of the probe deck.",
+      "image": "Under the Radar.png",
+      "set": "rote"
+    },
+    {
+      "id": "baze-s-loyalty",
+      "name": "Baze's Loyalty",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "StartOfCombat",
+      "leaderRequirement": [
+        "chirrut-imwe"
+      ],
+      "effectKey": "baze-s-loyalty",
+      "rulesText": "Destroy 2 health-worth of units.",
+      "image": "Baze's Loyalty.png",
+      "set": "rote"
+    },
+    {
+      "id": "he-means-well",
+      "name": "He Means Well",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Immediate",
+      "leaderRequirement": [
+        "cassian-andor"
+      ],
+      "effectKey": "he-means-well",
+      "rulesText": "Add a K-2SO ring to a non-ringed leader. That leader gains minor SpecOps and minor Intel icons.",
+      "image": "He Means Well.png",
+      "set": "rote"
+    },
+    {
+      "id": "something-to-fight-for",
+      "name": "Something to Fight For",
+      "side": "Rebel",
+      "isStarting": false,
+      "timing": "Special",
+      "leaderRequirement": [
+        "jyn-erso"
+      ],
+      "effectKey": "something-to-fight-for",
+      "rulesText": "After you win a battle, choose a discarded objective card and place it on top of the deck. (FAQ p.6: \"a battle\" means winning either the space or the ground battle — not the whole combat.)",
+      "image": "Something to fight for.png",
+      "set": "rote"
+    }
+  ]
+}

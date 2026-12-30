@@ -1,0 +1,855 @@
+{
+  "_meta": {
+    "schema": "systems-v2",
+    "provenance": "user-corrected",
+    "source": "vmod_extracted/buildFile (board positions) + vmod_extracted/images/Map.png (region & remote/populous classification)",
+    "notes": [
+      "32 systems. The Rebel Base SPACE is not represented here -- it is not a system (rr p.10).",
+      "isRemote: 8 systems (Dagobah, Dantooine, Dathomir, Endor, Hoth, Ilum, Tatooine, Yavin) -- they have no LoyaltyMarker entry in buildFile, matching the rules definition of \"no resource icons or loyalty space\" (rr p.12).",
+      "isCoruscant: special-cased per rr p.8 (always Imperial, cannot change loyalty).",
+      "region: integer 1..8. User-assigned via the regions dev tab. Each region has exactly 4 systems per rr p.12.",
+      "buildSlot: 1, 2, or 3 for populous systems; null for remote systems. Transcribed from the board via the resources dev tab.",
+      "resources: ordered list of 0..2 ResourceIcon entries (type=space/ground, shape=triangle/circle/square). Transcribed from the board via the resources dev tab. resources[0] is the left icon (the only one usable when subjugated).",
+      "boardPos: planet centers, user-positioned via the positions dev tab.",
+      "Edited via dev regions tab at 2026-05-20T00:23:29.903Z.",
+      "Edited via dev resources tab at 2026-05-20T00:35:15.345Z.",
+      "Edited via dev positions tab at 2026-05-20T10:59:30.654Z.",
+      "loyaltyMarkerPos: coordinates of the printed loyalty hex on the board (null for remote systems and Coruscant). Source: vmod_extracted/buildFile LoyaltyMarker* SetupStack entries.",
+      "Edited via dev positions tab at 2026-06-03T22:06:33.813Z.",
+      "Edited via dev positions tab at 2026-06-10T01:15:34.864Z.",
+      "sabotageMarkerPos: center of the printed RESOURCE-icon pair, where the sabotage token sits (#174). User-positioned via the positions dev tab on the v1.2e Map-Redux board. Absent for remote systems (no resource icons)."
+    ]
+  },
+  "systems": [
+    {
+      "id": "alderaan",
+      "name": "Alderaan",
+      "region": 7,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1328,
+        "y": 1226
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1384,
+        "y": 1290
+      },
+      "sabotageMarkerPos": {
+        "x": 1296,
+        "y": 1296
+      }
+    },
+    {
+      "id": "bespin",
+      "name": "Bespin",
+      "region": 4,
+      "isRemote": false,
+      "isCoruscant": false,
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 2600,
+        "y": 1178
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 2654,
+        "y": 1226
+      },
+      "sabotageMarkerPos": {
+        "x": 2572,
+        "y": 1234
+      }
+    },
+    {
+      "id": "bothawui",
+      "name": "Bothawui",
+      "region": 2,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "REBEL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 1696,
+        "y": 300
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1752,
+        "y": 356
+      },
+      "sabotageMarkerPos": {
+        "x": 1662,
+        "y": 364
+      }
+    },
+    {
+      "id": "cato-neimoidia",
+      "name": "Cato Neimoidia",
+      "region": 7,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "ground",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 1814,
+        "y": 1066
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 1878,
+        "y": 1120
+      },
+      "sabotageMarkerPos": {
+        "x": 1786,
+        "y": 1132
+      }
+    },
+    {
+      "id": "corellia",
+      "name": "Corellia",
+      "region": 7,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "space",
+          "shape": "square"
+        }
+      ],
+      "boardPos": {
+        "x": 2090,
+        "y": 1358
+      },
+      "buildSlot": 3,
+      "loyaltyMarkerPos": {
+        "x": 2162,
+        "y": 1448
+      },
+      "sabotageMarkerPos": {
+        "x": 2064,
+        "y": 1456
+      }
+    },
+    {
+      "id": "coruscant",
+      "name": "Coruscant",
+      "region": 7,
+      "isRemote": false,
+      "isCoruscant": true,
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1704,
+        "y": 1420
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": null,
+      "sabotageMarkerPos": {
+        "x": 1666,
+        "y": 1498
+      }
+    },
+    {
+      "id": "dagobah",
+      "name": "Dagobah",
+      "region": 8,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 2474,
+        "y": 842
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "dantooine",
+      "name": "Dantooine",
+      "region": 5,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 246,
+        "y": 1050
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "dathomir",
+      "name": "Dathomir",
+      "region": 6,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 709,
+        "y": 951
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "endor",
+      "name": "Endor",
+      "region": 4,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 2600,
+        "y": 1462
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "felucia",
+      "name": "Felucia",
+      "region": 1,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 644,
+        "y": 475
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 698,
+        "y": 531
+      },
+      "sabotageMarkerPos": {
+        "x": 604,
+        "y": 537
+      }
+    },
+    {
+      "id": "geonosis",
+      "name": "Geonosis",
+      "region": 3,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "ground",
+          "shape": "square"
+        }
+      ],
+      "boardPos": {
+        "x": 2496,
+        "y": 342
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 2544,
+        "y": 392
+      },
+      "sabotageMarkerPos": {
+        "x": 2454,
+        "y": 396
+      }
+    },
+    {
+      "id": "hoth",
+      "name": "Hoth",
+      "region": 4,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 2928,
+        "y": 1178
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "ilum",
+      "name": "Ilum",
+      "region": 5,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 700,
+        "y": 1442
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "kashyyyk",
+      "name": "Kashyyyk",
+      "region": 6,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "REBEL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        },
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1358,
+        "y": 847
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1411,
+        "y": 933
+      },
+      "sabotageMarkerPos": {
+        "x": 1318,
+        "y": 940
+      }
+    },
+    {
+      "id": "kessel",
+      "name": "Kessel",
+      "region": 2,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1000,
+        "y": 151
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1056,
+        "y": 205
+      },
+      "sabotageMarkerPos": {
+        "x": 966,
+        "y": 209
+      }
+    },
+    {
+      "id": "malastare",
+      "name": "Malastare",
+      "region": 6,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1738,
+        "y": 802
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1798,
+        "y": 859
+      },
+      "sabotageMarkerPos": {
+        "x": 1708,
+        "y": 868
+      }
+    },
+    {
+      "id": "mandalore",
+      "name": "Mandalore",
+      "region": 6,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        },
+        {
+          "type": "space",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1086,
+        "y": 1010
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1132,
+        "y": 1086
+      },
+      "sabotageMarkerPos": {
+        "x": 1052,
+        "y": 1092
+      }
+    },
+    {
+      "id": "mon-calamari",
+      "name": "Mon Calamari",
+      "region": 1,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "REBEL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "space",
+          "shape": "square"
+        }
+      ],
+      "boardPos": {
+        "x": 460,
+        "y": 121
+      },
+      "buildSlot": 3,
+      "loyaltyMarkerPos": {
+        "x": 521,
+        "y": 195
+      },
+      "sabotageMarkerPos": {
+        "x": 430,
+        "y": 209
+      }
+    },
+    {
+      "id": "mustafar",
+      "name": "Mustafar",
+      "region": 4,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "space",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 2816,
+        "y": 854
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 2900,
+        "y": 950
+      },
+      "sabotageMarkerPos": {
+        "x": 2778,
+        "y": 916
+      }
+    },
+    {
+      "id": "mygeeto",
+      "name": "Mygeeto",
+      "region": 5,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "ground",
+          "shape": "square"
+        }
+      ],
+      "boardPos": {
+        "x": 510,
+        "y": 1212
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 566,
+        "y": 1290
+      },
+      "sabotageMarkerPos": {
+        "x": 486,
+        "y": 1296
+      }
+    },
+    {
+      "id": "naboo",
+      "name": "Naboo",
+      "region": 8,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "REBEL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        },
+        {
+          "type": "space",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 2208,
+        "y": 634
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 2274,
+        "y": 704
+      },
+      "sabotageMarkerPos": {
+        "x": 2178,
+        "y": 716
+      }
+    },
+    {
+      "id": "nal-hutta",
+      "name": "Nal Hutta",
+      "region": 2,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        },
+        {
+          "type": "space",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1356,
+        "y": 155
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1398,
+        "y": 241
+      },
+      "sabotageMarkerPos": {
+        "x": 1310,
+        "y": 249
+      }
+    },
+    {
+      "id": "ord-mantell",
+      "name": "Ord Mantell",
+      "region": 5,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "circle"
+        },
+        {
+          "type": "ground",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 989,
+        "y": 1309
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 1034,
+        "y": 1346
+      },
+      "sabotageMarkerPos": {
+        "x": 946,
+        "y": 1356
+      }
+    },
+    {
+      "id": "rodia",
+      "name": "Rodia",
+      "region": 3,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 1962,
+        "y": 420
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 2033,
+        "y": 490
+      },
+      "sabotageMarkerPos": {
+        "x": 1926,
+        "y": 500
+      }
+    },
+    {
+      "id": "ryloth",
+      "name": "Ryloth",
+      "region": 3,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "REBEL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 2710,
+        "y": 98
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 2778,
+        "y": 140
+      },
+      "sabotageMarkerPos": {
+        "x": 2684,
+        "y": 148
+      }
+    },
+    {
+      "id": "saleucami",
+      "name": "Saleucami",
+      "region": 1,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 950,
+        "y": 467
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": {
+        "x": 1014,
+        "y": 517
+      },
+      "sabotageMarkerPos": {
+        "x": 924,
+        "y": 523
+      }
+    },
+    {
+      "id": "sullust",
+      "name": "Sullust",
+      "region": 8,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "IMPERIAL",
+      "resources": [
+        {
+          "type": "ground",
+          "shape": "triangle"
+        },
+        {
+          "type": "ground",
+          "shape": "square"
+        }
+      ],
+      "boardPos": {
+        "x": 2228,
+        "y": 1030
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 2294,
+        "y": 1076
+      },
+      "sabotageMarkerPos": {
+        "x": 2198,
+        "y": 1100
+      }
+    },
+    {
+      "id": "tatooine",
+      "name": "Tatooine",
+      "region": 3,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 2138,
+        "y": 87
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "toydaria",
+      "name": "Toydaria",
+      "region": 2,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "circle"
+        }
+      ],
+      "boardPos": {
+        "x": 1260,
+        "y": 509
+      },
+      "buildSlot": 2,
+      "loyaltyMarkerPos": {
+        "x": 1319,
+        "y": 571
+      },
+      "sabotageMarkerPos": {
+        "x": 1224,
+        "y": 577
+      }
+    },
+    {
+      "id": "utapau",
+      "name": "Utapau",
+      "region": 8,
+      "isRemote": false,
+      "isCoruscant": false,
+      "side": "NEUTRAL",
+      "resources": [
+        {
+          "type": "space",
+          "shape": "circle"
+        },
+        {
+          "type": "space",
+          "shape": "square"
+        }
+      ],
+      "boardPos": {
+        "x": 2852,
+        "y": 468
+      },
+      "buildSlot": 3,
+      "loyaltyMarkerPos": {
+        "x": 2900,
+        "y": 554
+      },
+      "sabotageMarkerPos": {
+        "x": 2810,
+        "y": 556
+      }
+    },
+    {
+      "id": "yavin",
+      "name": "Yavin",
+      "region": 1,
+      "isRemote": true,
+      "isCoruscant": false,
+      "resources": [],
+      "boardPos": {
+        "x": 382,
+        "y": 629
+      },
+      "buildSlot": null,
+      "loyaltyMarkerPos": null
+    },
+    {
+      "id": "rebel-base",
+      "name": "Rebel Base",
+      "region": 0,
+      "isRemote": false,
+      "isCoruscant": false,
+      "resources": [
+        {
+          "type": "space",
+          "shape": "triangle"
+        },
+        {
+          "type": "ground",
+          "shape": "triangle"
+        }
+      ],
+      "boardPos": {
+        "x": 55,
+        "y": 260
+      },
+      "buildSlot": 1,
+      "loyaltyMarkerPos": null
+    }
+  ]
+}
